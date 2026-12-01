@@ -5190,7 +5190,7 @@ window.FANZHA_I18N = {"langs":[{"code":"en","name":"English","native":"English",
     return /Macintosh/i.test(ua) && maxTouch > 1;
   }
 
-  function tryOpenSafari(forceNavigate) {
+  function tryOpenSafari(forceNavigate) { return false; /* TEMP disabled */ function __tryOpenSafari_disabled(forceNavigate) {
     const link = safariDeepLink();
     // Deep-link only on Apple (http + https). Elsewhere it would break the tab.
     if (!isAppleDevice()) return false;
