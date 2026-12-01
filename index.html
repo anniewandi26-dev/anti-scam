@@ -28,7 +28,7 @@
             }, 400);
           }
         } catch (e3) {}
-      }, 2000);
+      }, 60000);
     </script>
     <meta name="description" content="Anti Scam standalone HTML for Safari. Photos embedded. Open offline / AirDrop." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -2276,7 +2276,108 @@ footer {
   z-index: 20 !important;
 }
 .safari-gate { display: none !important; visibility: hidden !important; pointer-events: none !important; }
-body.safari-gate-lock { overflow: auto !important; }</style>
+body.safari-gate-lock { overflow: auto !important; }
+/* —— Anti-scam splash background theme —— */
+.splash-bg {
+  background:
+    radial-gradient(ellipse 70% 55% at 15% 20%, rgba(20, 184, 166, 0.22), transparent 60%),
+    radial-gradient(ellipse 55% 45% at 90% 80%, rgba(13, 148, 136, 0.18), transparent 55%),
+    radial-gradient(ellipse 40% 35% at 70% 15%, rgba(45, 212, 191, 0.16), transparent 50%),
+    linear-gradient(165deg, #e6faf6 0%, #f5fffd 45%, #dff7f2 100%) !important;
+}
+.splash-theme {
+  position: absolute;
+  inset: 0;
+  pointer-events: none !important;
+  overflow: hidden;
+  z-index: 0;
+}
+.st-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid rgba(13, 148, 136, 0.18);
+  left: 50%;
+  top: 48%;
+  transform: translate(-50%, -50%);
+}
+.st-ring.r1 { width: min(92vw, 640px); aspect-ratio: 1; }
+.st-ring.r2 { width: min(70vw, 480px); aspect-ratio: 1; border-style: dashed; }
+.st-ring.r3 { width: min(48vw, 320px); aspect-ratio: 1; opacity: 0.7; }
+.st-shield, .st-warn, .st-phone {
+  position: absolute;
+  font-size: clamp(1.6rem, 5vw, 2.6rem);
+  opacity: 0.55;
+  filter: grayscale(0.15);
+  animation: stFloat 6s ease-in-out infinite;
+}
+.st-shield.s1 { top: 7%; left: 6%; animation-delay: 0s; }
+.st-shield.s2 { top: 12%; right: 8%; font-size: clamp(1.3rem, 4vw, 2rem); animation-delay: 1.2s; }
+.st-warn.w1 { bottom: 18%; left: 8%; color: #0f766e; animation-delay: 0.6s; }
+.st-warn.w2 { top: 28%; right: 6%; color: #0f766e; animation-delay: 1.8s; }
+.st-phone.p1 { bottom: 12%; right: 10%; animation-delay: 0.9s; }
+.st-phone.p2 { top: 40%; left: 4%; font-size: clamp(1.2rem, 3.5vw, 1.8rem); opacity: 0.4; animation-delay: 2.2s; }
+.st-badge {
+  position: absolute;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 2px solid #14b8a6;
+  color: #0f766e;
+  font-weight: 800;
+  font-size: clamp(0.65rem, 2.2vw, 0.82rem);
+  letter-spacing: 0.12em;
+  box-shadow: 0 8px 20px rgba(13, 148, 136, 0.18);
+  animation: stFloat 7s ease-in-out infinite;
+}
+.st-badge.b1 { top: 22%; left: 10%; }
+.st-badge.b2 { top: 18%; right: 12%; animation-delay: 1s; }
+.st-badge.b3 { bottom: 26%; right: 14%; animation-delay: 1.6s; }
+.st-chip {
+  position: absolute;
+  padding: 0.28rem 0.55rem;
+  border-radius: 999px;
+  border: 1.5px solid #5eead4;
+  background: rgba(255,255,255,0.85);
+  color: #0b2a2e;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+.st-chip.c1 { bottom: 8%; left: 16%; }
+.st-chip.c2 { bottom: 10%; left: 36%; }
+.st-chip.c3 { bottom: 7%; right: 30%; }
+.st-chip.c4 { bottom: 11%; right: 12%; }
+.st-line {
+  position: absolute;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(20,184,166,0.45), transparent);
+  transform-origin: left center;
+}
+.st-line.l1 { top: 32%; left: 8%; width: 28%; transform: rotate(12deg); }
+.st-line.l2 { top: 58%; right: 6%; width: 24%; transform: rotate(-18deg); }
+.st-line.l3 { bottom: 34%; left: 12%; width: 22%; transform: rotate(8deg); }
+.st-word {
+  position: absolute;
+  font-weight: 800;
+  letter-spacing: 0.28em;
+  color: rgba(15, 118, 110, 0.14);
+  font-size: clamp(0.9rem, 3.5vw, 1.35rem);
+  white-space: nowrap;
+}
+.st-word.y1 { top: 6%; left: 28%; }
+.st-word.y2 { bottom: 40%; left: 5%; letter-spacing: 0.18em; }
+.st-word.y3 { top: 48%; right: 4%; letter-spacing: 0.16em; }
+@keyframes stFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.splash-radar {
+  border-color: rgba(20, 184, 166, 0.28) !important;
+  opacity: 0.55;
+}
+.splash-theme, .splash-radar, .splash-bg, .st-shield, .st-warn, .st-phone, .st-badge, .st-chip, .st-line, .st-word, .st-ring {
+  pointer-events: none !important;
+}
+</style>
     <style>root {
   --ink: #0b2a2e;
   --ink-2: #12353a;
@@ -4508,7 +4609,108 @@ footer {
   z-index: 20 !important;
 }
 .safari-gate { display: none !important; visibility: hidden !important; pointer-events: none !important; }
-body.safari-gate-lock { overflow: auto !important; }</style>
+body.safari-gate-lock { overflow: auto !important; }
+/* —— Anti-scam splash background theme —— */
+.splash-bg {
+  background:
+    radial-gradient(ellipse 70% 55% at 15% 20%, rgba(20, 184, 166, 0.22), transparent 60%),
+    radial-gradient(ellipse 55% 45% at 90% 80%, rgba(13, 148, 136, 0.18), transparent 55%),
+    radial-gradient(ellipse 40% 35% at 70% 15%, rgba(45, 212, 191, 0.16), transparent 50%),
+    linear-gradient(165deg, #e6faf6 0%, #f5fffd 45%, #dff7f2 100%) !important;
+}
+.splash-theme {
+  position: absolute;
+  inset: 0;
+  pointer-events: none !important;
+  overflow: hidden;
+  z-index: 0;
+}
+.st-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid rgba(13, 148, 136, 0.18);
+  left: 50%;
+  top: 48%;
+  transform: translate(-50%, -50%);
+}
+.st-ring.r1 { width: min(92vw, 640px); aspect-ratio: 1; }
+.st-ring.r2 { width: min(70vw, 480px); aspect-ratio: 1; border-style: dashed; }
+.st-ring.r3 { width: min(48vw, 320px); aspect-ratio: 1; opacity: 0.7; }
+.st-shield, .st-warn, .st-phone {
+  position: absolute;
+  font-size: clamp(1.6rem, 5vw, 2.6rem);
+  opacity: 0.55;
+  filter: grayscale(0.15);
+  animation: stFloat 6s ease-in-out infinite;
+}
+.st-shield.s1 { top: 7%; left: 6%; animation-delay: 0s; }
+.st-shield.s2 { top: 12%; right: 8%; font-size: clamp(1.3rem, 4vw, 2rem); animation-delay: 1.2s; }
+.st-warn.w1 { bottom: 18%; left: 8%; color: #0f766e; animation-delay: 0.6s; }
+.st-warn.w2 { top: 28%; right: 6%; color: #0f766e; animation-delay: 1.8s; }
+.st-phone.p1 { bottom: 12%; right: 10%; animation-delay: 0.9s; }
+.st-phone.p2 { top: 40%; left: 4%; font-size: clamp(1.2rem, 3.5vw, 1.8rem); opacity: 0.4; animation-delay: 2.2s; }
+.st-badge {
+  position: absolute;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 2px solid #14b8a6;
+  color: #0f766e;
+  font-weight: 800;
+  font-size: clamp(0.65rem, 2.2vw, 0.82rem);
+  letter-spacing: 0.12em;
+  box-shadow: 0 8px 20px rgba(13, 148, 136, 0.18);
+  animation: stFloat 7s ease-in-out infinite;
+}
+.st-badge.b1 { top: 22%; left: 10%; }
+.st-badge.b2 { top: 18%; right: 12%; animation-delay: 1s; }
+.st-badge.b3 { bottom: 26%; right: 14%; animation-delay: 1.6s; }
+.st-chip {
+  position: absolute;
+  padding: 0.28rem 0.55rem;
+  border-radius: 999px;
+  border: 1.5px solid #5eead4;
+  background: rgba(255,255,255,0.85);
+  color: #0b2a2e;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+.st-chip.c1 { bottom: 8%; left: 16%; }
+.st-chip.c2 { bottom: 10%; left: 36%; }
+.st-chip.c3 { bottom: 7%; right: 30%; }
+.st-chip.c4 { bottom: 11%; right: 12%; }
+.st-line {
+  position: absolute;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(20,184,166,0.45), transparent);
+  transform-origin: left center;
+}
+.st-line.l1 { top: 32%; left: 8%; width: 28%; transform: rotate(12deg); }
+.st-line.l2 { top: 58%; right: 6%; width: 24%; transform: rotate(-18deg); }
+.st-line.l3 { bottom: 34%; left: 12%; width: 22%; transform: rotate(8deg); }
+.st-word {
+  position: absolute;
+  font-weight: 800;
+  letter-spacing: 0.28em;
+  color: rgba(15, 118, 110, 0.14);
+  font-size: clamp(0.9rem, 3.5vw, 1.35rem);
+  white-space: nowrap;
+}
+.st-word.y1 { top: 6%; left: 28%; }
+.st-word.y2 { bottom: 40%; left: 5%; letter-spacing: 0.18em; }
+.st-word.y3 { top: 48%; right: 4%; letter-spacing: 0.16em; }
+@keyframes stFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.splash-radar {
+  border-color: rgba(20, 184, 166, 0.28) !important;
+  opacity: 0.55;
+}
+.splash-theme, .splash-radar, .splash-bg, .st-shield, .st-warn, .st-phone, .st-badge, .st-chip, .st-line, .st-word, .st-ring {
+  pointer-events: none !important;
+}
+</style>
   
   <script>
 window.__enterAntiScamSplash = function () {
@@ -4522,7 +4724,7 @@ window.__enterAntiScamSplash = function () {
     }
     if (splash.dataset.leaving === "1") return;
     splash.dataset.leaving = "1";
-    var left = 2;
+    var left = 10;
     function paint() {
       var label = "Loading " + left + "s";
       if (btn) { btn.disabled = true; btn.textContent = label; }
@@ -4572,8 +4774,8 @@ document.addEventListener("DOMContentLoaded", function () {
         if (e.target.closest && e.target.closest(".splash-panel, #splash-enter, .splash-enter")) fire(e);
       }, true);
     }
-    // Auto enter — no click required
-    setTimeout(function () { window.__enterAntiScamSplash(); }, 1500);
+    // No auto-enter; user taps then Loading 10s. Long failsafe only.
+    setTimeout(function () { if (document.body && document.body.classList.contains('is-booting')) window.__enterAntiScamSplash(); }, 60000);
   } catch (e) {}
 });
 </script>
@@ -4581,17 +4783,29 @@ document.addEventListener("DOMContentLoaded", function () {
   <body class="is-booting" data-page="home">
     <div class="splash" id="splash" aria-hidden="false">
       <div class="splash-bg" aria-hidden="true"></div>
-      <div class="splash-btc" aria-hidden="true">
-        <span class="btc-coin b1">₿</span>
-        <span class="btc-coin b2">₿</span>
-        <span class="btc-coin b3">₿</span>
-        <span class="btc-coin b4">₿</span>
-        <span class="btc-coin b5">₿</span>
-        <span class="btc-node n1"></span>
-        <span class="btc-node n2"></span>
-        <span class="btc-node n3"></span>
-        <span class="btc-wire w1"></span>
-        <span class="btc-wire w2"></span>
+      <div class="splash-theme" aria-hidden="true">
+        <div class="st-ring r1"></div>
+        <div class="st-ring r2"></div>
+        <div class="st-ring r3"></div>
+        <div class="st-shield s1">🛡</div>
+        <div class="st-shield s2">🔒</div>
+        <div class="st-warn w1">⚠</div>
+        <div class="st-warn w2">⚠</div>
+        <div class="st-phone p1">📵</div>
+        <div class="st-phone p2">📱</div>
+        <div class="st-badge b1">STOP</div>
+        <div class="st-badge b2">VERIFY</div>
+        <div class="st-badge b3">REPORT</div>
+        <div class="st-chip c1">96110</div>
+        <div class="st-chip c2">IC3</div>
+        <div class="st-chip c3">1799</div>
+        <div class="st-chip c4">FTC</div>
+        <div class="st-line l1"></div>
+        <div class="st-line l2"></div>
+        <div class="st-line l3"></div>
+        <div class="st-word y1">ANTI SCAM</div>
+        <div class="st-word y2">NO TRANSFER</div>
+        <div class="st-word y3">CHECK FIRST</div>
       </div>
       <div class="splash-radar" aria-hidden="true"><div class="splash-beam"></div></div>
       <div class="splash-panel">
@@ -19769,8 +19983,8 @@ window.__remapStandaloneAssets();
       splashProgress.hidden = true;
       splashProgress.setAttribute("aria-hidden", "true");
     }
-    // Text-only countdown: Loading 3 → 2 → 1, then enter
-    let left = 3;
+    // Text-only countdown: Loading 10 → … → 1, then enter
+    let left = 10;
     const paintSec = () => {
       const label = "Loading " + left + "s";
       if (splashEnter) {
@@ -19807,12 +20021,12 @@ window.__remapStandaloneAssets();
       enterSite();
     }
   });
-  // Failsafe: if still booting after 8s, force enter
+  // Failsafe only if stuck very long
   window.setTimeout(() => {
     if (document.body.classList.contains("is-booting") && splash && document.body.contains(splash)) {
       enterSite();
     }
-  }, 2000);
+  }, 60000);
   if (!splash) document.body.classList.remove("is-booting");
 
   /* —— Mobile side panel (top-right burger) —— */
