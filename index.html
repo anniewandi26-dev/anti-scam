@@ -2270,7 +2270,22 @@ button.splash-enter {
 .splash-stat span { color: #334155 !important; }
 .btc-coin { color: #cbd5e1 !important; opacity: 0.35 !important; }
 .btc-node { background: #0d9488 !important; }
-.btc-wire { background: #334155 !important; }</style>
+.btc-wire { background: #334155 !important; }
+/* splash clickability */
+.splash-bg, .splash-btc, .splash-radar, .splash-beam, .btc-coin, .btc-node, .btc-wire {
+  pointer-events: none !important;
+}
+.splash-panel, .splash-enter, #splash-enter {
+  pointer-events: auto !important;
+  position: relative;
+  z-index: 5;
+}
+.safari-gate, body.safari-gate-lock .safari-gate {
+  display: none !important;
+  pointer-events: none !important;
+}
+body.safari-gate-lock { overflow: auto !important; }
+</style>
     <style>
 ﻿:root {
   --ink: #0b1220;
@@ -4496,7 +4511,77 @@ button.splash-enter {
 .splash-stat span { color: #334155 !important; }
 .btc-coin { color: #cbd5e1 !important; opacity: 0.35 !important; }
 .btc-node { background: #0d9488 !important; }
-.btc-wire { background: #334155 !important; }</style>
+.btc-wire { background: #334155 !important; }
+/* splash clickability */
+.splash-bg, .splash-btc, .splash-radar, .splash-beam, .btc-coin, .btc-node, .btc-wire {
+  pointer-events: none !important;
+}
+.splash-panel, .splash-enter, #splash-enter {
+  pointer-events: auto !important;
+  position: relative;
+  z-index: 5;
+}
+.safari-gate, body.safari-gate-lock .safari-gate {
+  display: none !important;
+  pointer-events: none !important;
+}
+body.safari-gate-lock { overflow: auto !important; }
+</style>
+  <script>
+(/* splash click failsafe — works even if main bundle fails to parse */)(function(){
+  function go(){
+    try{
+      var splash=document.getElementById("splash");
+      var btn=document.getElementById("splash-enter");
+      var hint=document.getElementById("splash-hint");
+      if(!splash||splash.dataset.leaving==="1")return;
+      splash.dataset.leaving="1";
+      var left=3;
+      function paint(){
+        var label="Loading "+left+"s";
+        if(btn){btn.disabled=true;btn.textContent=label;}
+        if(hint)hint.textContent=label;
+      }
+      paint();
+      var tick=setInterval(function(){
+        left-=1;
+        if(left<=0){
+          clearInterval(tick);
+          splash.classList.add("is-done");
+          if(document.body)document.body.classList.remove("is-booting");
+          setTimeout(function(){try{splash.remove();}catch(e){}},450);
+          return;
+        }
+        paint();
+      },1000);
+    }catch(e){}
+  }
+  function bind(){
+    var splash=document.getElementById("splash");
+    var btn=document.getElementById("splash-enter");
+    if(btn && !btn.__splashFs){
+      btn.__splashFs=1;
+      btn.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();go();});
+    }
+    if(splash && !splash.__splashFs){
+      splash.__splashFs=1;
+      splash.addEventListener("click",function(e){
+        if(e.target.closest && e.target.closest("#splash-enter, .splash-panel, .splash-enter")) go();
+      });
+    }
+    // clear invisible safari lock if any
+    try{
+      var g=document.getElementById("safari-gate");
+      if(g)g.remove();
+      if(document.body)document.body.classList.remove("safari-gate-lock");
+    }catch(e){}
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",bind);
+  else bind();
+  setTimeout(bind,0);
+  setTimeout(bind,300);
+})();
+</script>
   </head>
   <body class="is-booting" data-page="home">
     <div class="splash" id="splash" aria-hidden="false">
@@ -5190,26 +5275,8 @@ window.FANZHA_I18N = {"langs":[{"code":"en","name":"English","native":"English",
     return /Macintosh/i.test(ua) && maxTouch > 1;
   }
 
-  function tryOpenSafari(forceNavigate) { return false; /* TEMP disabled */ function __tryOpenSafari_disabled(forceNavigate) {
-    const link = safariDeepLink();
-    // Deep-link only on Apple (http + https). Elsewhere it would break the tab.
-    if (!isAppleDevice()) return false;
-    try {
-      const a = document.createElement("a");
-      a.href = link;
-      a.rel = "noopener";
-      a.style.display = "none";
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-    } catch (_) {}
-    // Full navigation only on explicit tap, or iOS in-app (scheme handoff)
-    if (forceNavigate || isIOSLike()) {
-      try {
-        window.location.href = link;
-      } catch (_) {}
-    }
-    return true;
+  function tryOpenSafari(forceNavigate) {
+    return false; /* TEMP: Safari deep-link disabled */
   }
 
   function mountGate() {
