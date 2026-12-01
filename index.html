@@ -5280,33 +5280,14 @@ window.FANZHA_I18N = {"langs":[{"code":"en","name":"English","native":"English",
   }
 
   function boot() {
-    // Already Safari → never show; keep hidden permanently for this session
-    if (isSafariBrowser()) {
-      try {
-        sessionStorage.setItem(HIDE_KEY, "1");
-      } catch (_) {}
-      return;
-    }
-
-    // Show gate immediately; only auto-handoff on iOS (avoid Mac Chrome stall)
-    const paint = () => {
-      showGate();
-      if (isIOSLike()) {
-        window.setTimeout(() => tryOpenSafari(false), 80);
-      }
-    };
-    if (document.body) paint();
-    else document.addEventListener("DOMContentLoaded", paint, { once: true });
-
-    // Refresh copy when IP language settles (and retry — geo can finish late)
-    const refresh = () => {
-      const gate = document.getElementById("safari-gate");
-      if (gate) applyCopy(gate);
-    };
-    document.addEventListener("fanzha:langchange", refresh);
-    window.setTimeout(refresh, 600);
-    window.setTimeout(refresh, 1800);
-    window.setTimeout(refresh, 4000);
+    // TEMP: Safari gate disabled — restore previous body to re-enable
+    try {
+      sessionStorage.setItem(HIDE_KEY, "1");
+    } catch (_) {}
+    const existing = document.getElementById("safari-gate");
+    if (existing) existing.remove();
+    document.body && document.body.classList.remove("safari-gate-lock");
+    return;
   }
 
   if (document.readyState === "loading") {
