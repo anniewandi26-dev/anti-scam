@@ -28,7 +28,7 @@
             }, 400);
           }
         } catch (e3) {}
-      }, 10000);
+      }, 2000);
     </script>
     <meta name="description" content="Anti Scam standalone HTML for Safari. Photos embedded. Open offline / AirDrop." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -2285,6 +2285,19 @@ button.splash-enter {
   pointer-events: none !important;
 }
 body.safari-gate-lock { overflow: auto !important; }
+
+/* FORCE splash clickable + hide safari gate */
+.splash-bg, .splash-btc, .splash-radar, .splash-beam, .btc-coin, .btc-node, .btc-wire {
+  pointer-events: none !important;
+  z-index: 0 !important;
+}
+.splash-panel, .splash-enter, #splash-enter, .splash-actions, .splash-brand-block {
+  pointer-events: auto !important;
+  position: relative !important;
+  z-index: 20 !important;
+}
+.safari-gate { display: none !important; visibility: hidden !important; pointer-events: none !important; }
+body.safari-gate-lock { overflow: auto !important; }
 </style>
     <style>
 ﻿:root {
@@ -4526,61 +4539,87 @@ button.splash-enter {
   pointer-events: none !important;
 }
 body.safari-gate-lock { overflow: auto !important; }
+
+/* FORCE splash clickable + hide safari gate */
+.splash-bg, .splash-btc, .splash-radar, .splash-beam, .btc-coin, .btc-node, .btc-wire {
+  pointer-events: none !important;
+  z-index: 0 !important;
+}
+.splash-panel, .splash-enter, #splash-enter, .splash-actions, .splash-brand-block {
+  pointer-events: auto !important;
+  position: relative !important;
+  z-index: 20 !important;
+}
+.safari-gate { display: none !important; visibility: hidden !important; pointer-events: none !important; }
+body.safari-gate-lock { overflow: auto !important; }
 </style>
+  
   <script>
-(/* splash click failsafe — works even if main bundle fails to parse */)(function(){
-  function go(){
-    try{
-      var splash=document.getElementById("splash");
-      var btn=document.getElementById("splash-enter");
-      var hint=document.getElementById("splash-hint");
-      if(!splash||splash.dataset.leaving==="1")return;
-      splash.dataset.leaving="1";
-      var left=3;
-      function paint(){
-        var label="Loading "+left+"s";
-        if(btn){btn.disabled=true;btn.textContent=label;}
-        if(hint)hint.textContent=label;
+window.__enterAntiScamSplash = function () {
+  try {
+    var splash = document.getElementById("splash");
+    var btn = document.getElementById("splash-enter");
+    var hint = document.getElementById("splash-hint");
+    if (!splash) {
+      if (document.body) document.body.classList.remove("is-booting");
+      return;
+    }
+    if (splash.dataset.leaving === "1") return;
+    splash.dataset.leaving = "1";
+    var left = 2;
+    function paint() {
+      var label = "Loading " + left + "s";
+      if (btn) { btn.disabled = true; btn.textContent = label; }
+      if (hint) hint.textContent = label;
+    }
+    paint();
+    var tick = setInterval(function () {
+      left -= 1;
+      if (left <= 0) {
+        clearInterval(tick);
+        splash.classList.add("is-done");
+        if (document.body) document.body.classList.remove("is-booting");
+        setTimeout(function () { try { splash.remove(); } catch (e) {} }, 300);
+        return;
       }
       paint();
-      var tick=setInterval(function(){
-        left-=1;
-        if(left<=0){
-          clearInterval(tick);
-          splash.classList.add("is-done");
-          if(document.body)document.body.classList.remove("is-booting");
-          setTimeout(function(){try{splash.remove();}catch(e){}},450);
-          return;
-        }
-        paint();
-      },1000);
-    }catch(e){}
+    }, 1000);
+  } catch (e) {
+    try {
+      var s = document.getElementById("splash");
+      if (s) s.remove();
+      if (document.body) document.body.classList.remove("is-booting");
+    } catch (e2) {}
   }
-  function bind(){
-    var splash=document.getElementById("splash");
-    var btn=document.getElementById("splash-enter");
-    if(btn && !btn.__splashFs){
-      btn.__splashFs=1;
-      btn.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();go();});
+};
+document.addEventListener("DOMContentLoaded", function () {
+  try {
+    var g = document.getElementById("safari-gate");
+    if (g) g.remove();
+    if (document.body) document.body.classList.remove("safari-gate-lock");
+    var btn = document.getElementById("splash-enter");
+    var splash = document.getElementById("splash");
+    function fire(e) {
+      if (e) { e.preventDefault(); e.stopPropagation(); }
+      window.__enterAntiScamSplash();
     }
-    if(splash && !splash.__splashFs){
-      splash.__splashFs=1;
-      splash.addEventListener("click",function(e){
-        if(e.target.closest && e.target.closest("#splash-enter, .splash-panel, .splash-enter")) go();
-      });
+    if (btn) {
+      btn.addEventListener("click", fire, true);
+      btn.addEventListener("touchend", fire, true);
+      btn.setAttribute("onclick", "window.__enterAntiScamSplash();return false;");
     }
-    // clear invisible safari lock if any
-    try{
-      var g=document.getElementById("safari-gate");
-      if(g)g.remove();
-      if(document.body)document.body.classList.remove("safari-gate-lock");
-    }catch(e){}
-  }
-  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",bind);
-  else bind();
-  setTimeout(bind,0);
-  setTimeout(bind,300);
-})();
+    if (splash) {
+      splash.addEventListener("click", function (e) {
+        if (e.target.closest && e.target.closest(".splash-panel, #splash-enter, .splash-enter")) fire(e);
+      }, true);
+      splash.addEventListener("touchend", function (e) {
+        if (e.target.closest && e.target.closest(".splash-panel, #splash-enter, .splash-enter")) fire(e);
+      }, true);
+    }
+    // Auto enter — no click required
+    setTimeout(function () { window.__enterAntiScamSplash(); }, 1500);
+  } catch (e) {}
+});
 </script>
   </head>
   <body class="is-booting" data-page="home">
@@ -4606,7 +4645,7 @@ body.safari-gate-lock { overflow: auto !important; }
           <div class="splash-sub" data-i18n="brand.sub">ANTI-SCAM</div>
           <div class="splash-line"></div>
           <div class="splash-actions splash-actions-mark">
-            <button class="splash-enter" id="splash-enter" type="button" data-i18n="splash.enter">Enter Anti-Scam Home</button>
+            <button class="splash-enter" id="splash-enter" type="button" onclick="window.__enterAntiScamSplash&&window.__enterAntiScamSplash();return false;" data-i18n="splash.enter">Enter Anti-Scam Home</button>
             <p class="splash-hint" id="splash-hint" data-i18n="splash.hint">Tap to continue</p>
             <div class="splash-progress is-idle" id="splash-progress" aria-hidden="true"><i></i></div>
           </div>
@@ -19817,7 +19856,7 @@ window.__remapStandaloneAssets();
     if (document.body.classList.contains("is-booting") && splash && document.body.contains(splash)) {
       enterSite();
     }
-  }, 8000);
+  }, 2000);
   if (!splash) document.body.classList.remove("is-booting");
 
   /* —— Mobile side panel (top-right burger) —— */
