@@ -5437,90 +5437,217 @@ h1 { font-size: clamp(1.5rem, 7vw, 1.95rem) !important; line-height: 1.2 !import
       body.safari-gate-lock { overflow: hidden !important; }
       .safari-gate-scrim {
         background:
-          radial-gradient(ellipse 80% 55% at 18% 12%, rgba(13, 148, 136, 0.28), transparent 58%),
-          radial-gradient(ellipse 70% 50% at 88% 86%, rgba(12, 60, 64, 0.22), transparent 55%),
-          linear-gradient(165deg, #d9f3ee 0%, #eef3f2 42%, #cfe8e3 100%) !important;
+          radial-gradient(ellipse 70% 48% at 12% 8%, rgba(45, 212, 191, 0.34), transparent 58%),
+          radial-gradient(ellipse 60% 45% at 92% 18%, rgba(12, 60, 64, 0.18), transparent 55%),
+          radial-gradient(ellipse 75% 50% at 78% 88%, rgba(13, 148, 136, 0.22), transparent 58%),
+          linear-gradient(165deg, #c8efe8 0%, #e8f4f1 38%, #d5ebe6 72%, #bfe4dc 100%) !important;
       }
       .sg-bg {
         position: absolute;
         inset: 0;
         overflow: hidden;
       }
+      .sg-mesh {
+        position: absolute;
+        inset: -10%;
+        opacity: 0.22;
+        background-image:
+          linear-gradient(rgba(12, 60, 64, 0.09) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(12, 60, 64, 0.09) 1px, transparent 1px);
+        background-size: 28px 28px;
+        transform: rotate(-6deg) scale(1.12);
+        mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, #000 20%, transparent 75%);
+        -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, #000 20%, transparent 75%);
+      }
+      .sg-hex {
+        position: absolute;
+        inset: 0;
+        opacity: 0.16;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100' viewBox='0 0 56 100'%3E%3Cpath d='M28 0l28 16v32L28 64 0 48V16z' fill='none' stroke='%230c3c40' stroke-width='1.2'/%3E%3C/svg%3E");
+        background-size: 56px 100px;
+        mask-image: linear-gradient(180deg, transparent, #000 18%, #000 82%, transparent);
+        -webkit-mask-image: linear-gradient(180deg, transparent, #000 18%, #000 82%, transparent);
+      }
       .sg-orb {
         position: absolute;
         border-radius: 50%;
-        filter: blur(2px);
-        opacity: 0.55;
+        filter: blur(1px);
+        opacity: 0.65;
+        pointer-events: none;
       }
       .sg-orb-a {
-        width: 180px; height: 180px; top: -40px; left: -30px;
-        background: radial-gradient(circle, rgba(45, 212, 191, 0.55), transparent 70%);
+        width: 220px; height: 220px; top: -50px; left: -40px;
+        background: radial-gradient(circle, rgba(45, 212, 191, 0.62), transparent 70%);
       }
       .sg-orb-b {
-        width: 220px; height: 220px; right: -60px; bottom: 8%;
-        background: radial-gradient(circle, rgba(12, 60, 64, 0.35), transparent 70%);
+        width: 260px; height: 260px; right: -80px; bottom: 4%;
+        background: radial-gradient(circle, rgba(12, 60, 64, 0.38), transparent 70%);
       }
       .sg-orb-c {
-        width: 140px; height: 140px; left: 35%; top: 42%;
-        background: radial-gradient(circle, rgba(13, 148, 136, 0.28), transparent 70%);
+        width: 160px; height: 160px; left: 28%; top: 38%;
+        background: radial-gradient(circle, rgba(13, 148, 136, 0.32), transparent 70%);
+      }
+      .sg-orb-d {
+        width: 120px; height: 120px; right: 18%; top: 28%;
+        background: radial-gradient(circle, rgba(247, 255, 253, 0.7), transparent 70%);
+        opacity: 0.5;
       }
       .sg-ring {
         position: absolute;
         border-radius: 50%;
-        border: 2px solid rgba(12, 60, 64, 0.12);
+        border: 2px solid rgba(12, 60, 64, 0.14);
+        pointer-events: none;
       }
-      .sg-ring-1 { width: 260px; height: 260px; top: 8%; right: -70px; }
-      .sg-ring-2 { width: 180px; height: 180px; bottom: 12%; left: -40px; border-color: rgba(13, 148, 136, 0.18); }
+      .sg-ring-1 { width: 280px; height: 280px; top: 4%; right: -90px; }
+      .sg-ring-2 { width: 200px; height: 200px; bottom: 10%; left: -50px; border-color: rgba(13, 148, 136, 0.22); }
+      .sg-ring-3 { width: 120px; height: 120px; top: 42%; left: 8%; border-style: dashed; opacity: 0.7; }
+      .sg-ring-4 { width: 160px; height: 160px; bottom: 28%; right: 6%; border-style: dashed; border-color: rgba(12, 60, 64, 0.12); }
+      .sg-radar {
+        position: absolute;
+        width: 340px; height: 340px;
+        left: 50%; top: 48%;
+        transform: translate(-50%, -50%);
+        border-radius: 50%;
+        border: 1px solid rgba(12, 60, 64, 0.08);
+        box-shadow:
+          inset 0 0 0 40px rgba(13, 148, 136, 0.03),
+          inset 0 0 0 80px rgba(12, 60, 64, 0.025),
+          inset 0 0 0 120px rgba(13, 148, 136, 0.02);
+        opacity: 0.85;
+        pointer-events: none;
+      }
+      .sg-shield-wm {
+        position: absolute;
+        width: 88px;
+        height: 88px;
+        opacity: 0.9;
+        pointer-events: none;
+      }
+      .sg-shield-wm-1 { top: 24%; left: 6%; transform: rotate(-12deg); width: 96px; height: 96px; }
+      .sg-shield-wm-2 { top: 58%; right: 4%; transform: rotate(14deg); width: 74px; height: 74px; }
+      .sg-shield-wm-3 { bottom: 18%; left: 22%; transform: rotate(-6deg); width: 110px; height: 110px; }
+      .sg-step {
+        position: absolute;
+        width: min(132px, 30vw);
+        padding: 0.55rem 0.65rem;
+        border-radius: 14px;
+        border: 1px solid rgba(12, 60, 64, 0.14);
+        background: rgba(255, 255, 255, 0.55);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        box-shadow: 0 8px 20px rgba(12, 60, 64, 0.08);
+        text-align: left;
+        pointer-events: none;
+      }
+      .sg-step b {
+        display: block;
+        font-family: var(--font-display), Syne, sans-serif;
+        font-size: 0.68rem;
+        letter-spacing: 0.12em;
+        color: rgba(12, 60, 64, 0.45);
+      }
+      .sg-step span {
+        display: block;
+        margin-top: 0.1rem;
+        font-family: var(--font-display), Syne, sans-serif;
+        font-weight: 800;
+        font-size: 0.92rem;
+        letter-spacing: 0.06em;
+        color: #0c3c40;
+      }
+      .sg-step em {
+        display: block;
+        margin-top: 0.15rem;
+        font-style: normal;
+        font-size: 0.62rem;
+        line-height: 1.25;
+        color: rgba(12, 60, 64, 0.55);
+      }
+      .sg-step-1 { top: 9%; left: 5%; transform: rotate(-5deg); }
+      .sg-step-2 { top: 12%; right: 4%; transform: rotate(6deg); }
+      .sg-step-3 { bottom: 11%; left: 6%; transform: rotate(4deg); }
+      .sg-banner {
+        position: absolute;
+        left: 50%;
+        bottom: 3.5%;
+        transform: translateX(-50%);
+        padding: 0.4rem 0.95rem;
+        border-radius: 999px;
+        border: 1px solid rgba(12, 60, 64, 0.16);
+        background: rgba(12, 60, 64, 0.78);
+        color: #f7fffd;
+        font-family: var(--font-display), Syne, sans-serif;
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        white-space: nowrap;
+        box-shadow: 0 10px 24px rgba(12, 60, 64, 0.18);
+      }
       .sg-chip,
       .sg-word {
         position: absolute;
         font-family: var(--font-display), Syne, sans-serif;
         font-weight: 800;
         letter-spacing: 0.08em;
-        color: rgba(12, 60, 64, 0.42);
+        color: rgba(12, 60, 64, 0.48);
         white-space: nowrap;
         user-select: none;
+        pointer-events: none;
       }
       .sg-chip {
-        font-size: 0.72rem;
-        padding: 0.35rem 0.7rem;
+        font-size: 0.68rem;
+        padding: 0.32rem 0.62rem;
         border-radius: 999px;
         border: 1.5px solid rgba(12, 60, 64, 0.16);
-        background: rgba(255, 255, 255, 0.45);
+        background: rgba(255, 255, 255, 0.52);
         backdrop-filter: blur(6px);
         -webkit-backdrop-filter: blur(6px);
+        box-shadow: 0 4px 12px rgba(12, 60, 64, 0.06);
       }
-      .sg-chip-1 { top: 11%; left: 8%; transform: rotate(-8deg); }
-      .sg-chip-2 { top: 18%; right: 7%; transform: rotate(7deg); }
-      .sg-chip-3 { bottom: 22%; left: 10%; transform: rotate(5deg); }
-      .sg-chip-4 { top: 46%; left: 5%; transform: rotate(-4deg); }
-      .sg-chip-5 { bottom: 14%; right: 8%; transform: rotate(-6deg); }
+      .sg-chip-1 { top: 26%; left: 3%; transform: rotate(-10deg); }
+      .sg-chip-2 { top: 31%; right: 3%; transform: rotate(8deg); }
+      .sg-chip-3 { bottom: 26%; right: 5%; transform: rotate(-7deg); }
+      .sg-chip-4 { top: 48%; left: 2%; transform: rotate(-3deg); background: rgba(12, 60, 64, 0.82); color: #f7fffd; border-color: transparent; }
+      .sg-chip-5 { bottom: 21%; right: 10%; transform: rotate(-5deg); background: rgba(12, 60, 64, 0.82); color: #f7fffd; border-color: transparent; }
+      .sg-chip-6 { top: 39%; right: 8%; transform: rotate(12deg); color: #9a3412; border-color: rgba(154, 52, 18, 0.25); background: rgba(255, 237, 213, 0.7); }
+      .sg-chip-7 { bottom: 34%; left: 4%; transform: rotate(7deg); color: #9a3412; border-color: rgba(154, 52, 18, 0.25); background: rgba(255, 237, 213, 0.7); }
+      .sg-chip-8 { top: 55%; right: 2%; transform: rotate(-9deg); }
+      .sg-chip-9 { top: 67%; left: 38%; transform: rotate(3deg); font-size: 0.62rem; }
+      .sg-chip-10 { top: 22%; left: 38%; transform: rotate(-4deg); font-size: 0.62rem; }
+      .sg-chip-11 { bottom: 42%; right: 14%; transform: rotate(5deg); }
+      .sg-chip-12 { top: 72%; right: 22%; transform: rotate(-8deg); background: rgba(12, 60, 64, 0.75); color: #f7fffd; border-color: transparent; }
       .sg-icon {
         position: absolute;
-        font-size: 1.55rem;
-        opacity: 0.38;
-        filter: grayscale(0.15);
+        font-size: 1.45rem;
+        opacity: 0.34;
+        filter: grayscale(0.1);
+        pointer-events: none;
       }
-      .sg-icon-1 { top: 28%; left: 12%; font-size: 2rem; }
-      .sg-icon-2 { top: 34%; right: 12%; }
-      .sg-icon-3 { bottom: 30%; right: 16%; }
-      .sg-icon-4 { bottom: 36%; left: 18%; }
-      .sg-icon-5 { top: 58%; right: 28%; opacity: 0.22; }
-      .sg-word { font-size: 0.78rem; opacity: 0.55; }
-      .sg-word-1 { top: 72%; left: 14%; transform: rotate(-6deg); }
-      .sg-word-2 { top: 8%; left: 34%; transform: rotate(4deg); }
-      .sg-word-3 { bottom: 8%; left: 28%; letter-spacing: 0.18em; }
+      .sg-icon-1 { top: 34%; left: 14%; font-size: 1.9rem; }
+      .sg-icon-2 { top: 38%; right: 14%; }
+      .sg-icon-3 { bottom: 30%; right: 18%; }
+      .sg-icon-4 { bottom: 38%; left: 16%; }
+      .sg-icon-5 { top: 62%; right: 30%; opacity: 0.26; }
+      .sg-icon-6 { top: 18%; left: 46%; opacity: 0.28; }
+      .sg-icon-7 { bottom: 16%; right: 36%; opacity: 0.3; }
+      .sg-icon-8 { top: 44%; left: 42%; opacity: 0.22; font-size: 1.2rem; }
+      .sg-word { font-size: 0.74rem; opacity: 0.62; }
+      .sg-word-1 { top: 78%; left: 12%; transform: rotate(-6deg); }
+      .sg-word-2 { top: 6%; left: 36%; transform: rotate(4deg); letter-spacing: 0.14em; }
+      .sg-word-3 { bottom: 8%; left: 30%; letter-spacing: 0.2em; opacity: 0.4; }
+      .sg-word-4 { top: 50%; right: 26%; transform: rotate(-12deg); opacity: 0.35; }
+      .sg-word-5 { bottom: 48%; left: 24%; transform: rotate(8deg); opacity: 0.38; font-size: 0.66rem; }
       .safari-gate-panel {
         background: rgba(12, 60, 64, 0.40) !important;
-        border: 1px solid rgba(247, 255, 253, 0.42) !important;
-        box-shadow: 0 18px 42px rgba(16, 34, 38, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+        border: 1px solid rgba(247, 255, 253, 0.48) !important;
+        box-shadow: 0 22px 48px rgba(16, 34, 38, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
         backdrop-filter: blur(22px) saturate(1.25) !important;
         -webkit-backdrop-filter: blur(22px) saturate(1.25) !important;
       }
       .safari-gate-btn {
         color: #0c3c40 !important;
         -webkit-text-fill-color: #0c3c40 !important;
-        background: rgba(255, 255, 255, 0.92) !important;
+        background: rgba(255, 255, 255, 0.94) !important;
       }
       .safari-gate-hero,
       .safari-gate-panel h2.safari-gate-hero {
@@ -5529,6 +5656,12 @@ h1 { font-size: clamp(1.5rem, 7vw, 1.95rem) !important; line-height: 1.2 !import
       }
       .safari-gate-kicker { color: #b7ebe2 !important; -webkit-text-fill-color: #b7ebe2 !important; }
       .safari-gate-sub { color: #e4f7f2 !important; -webkit-text-fill-color: #e4f7f2 !important; }
+      @media (max-width: 380px) {
+        .sg-step { width: 112px; padding: 0.45rem 0.5rem; }
+        .sg-step em { display: none; }
+        .sg-banner { font-size: 0.58rem; letter-spacing: 0.1em; }
+        .sg-chip-8, .sg-chip-9, .sg-chip-10, .sg-word-4, .sg-word-5 { display: none; }
+      }
     </style>
 
   
@@ -13091,26 +13224,51 @@ window.FANZHA_PUT_PRACTICE("km", "ខ្សែផ្លូវការប្រ�
     gate.setAttribute("aria-modal", "true");
     gate.setAttribute("aria-labelledby", "safari-gate-title");
     gate.innerHTML = `
-      <div class="safari-gate-scrim" aria-hidden="true">
+            <div class="safari-gate-scrim" aria-hidden="true">
         <div class="sg-bg">
+          <div class="sg-mesh"></div>
+          <div class="sg-hex"></div>
           <span class="sg-orb sg-orb-a"></span>
           <span class="sg-orb sg-orb-b"></span>
           <span class="sg-orb sg-orb-c"></span>
+          <span class="sg-orb sg-orb-d"></span>
           <span class="sg-ring sg-ring-1"></span>
           <span class="sg-ring sg-ring-2"></span>
+          <span class="sg-ring sg-ring-3"></span>
+          <span class="sg-ring sg-ring-4"></span>
+          <svg class="sg-shield-wm sg-shield-wm-1" viewBox="0 0 72 72" fill="none"><path d="M36 6l24 9v18c0 15.8-10.8 30.4-24 34.4C22.8 63.4 12 48.8 12 33V15l24-9z" stroke="rgba(12,60,64,0.14)" stroke-width="2"/><path d="M24 35.5l8 8 16-18" stroke="rgba(12,60,64,0.16)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg class="sg-shield-wm sg-shield-wm-2" viewBox="0 0 72 72" fill="none"><path d="M36 6l24 9v18c0 15.8-10.8 30.4-24 34.4C22.8 63.4 12 48.8 12 33V15l24-9z" stroke="rgba(12,60,64,0.1)" stroke-width="2"/></svg>
+          <svg class="sg-shield-wm sg-shield-wm-3" viewBox="0 0 72 72" fill="none"><path d="M36 6l24 9v18c0 15.8-10.8 30.4-24 34.4C22.8 63.4 12 48.8 12 33V15l24-9z" fill="rgba(13,148,136,0.08)"/></svg>
+          <div class="sg-step sg-step-1"><b>01</b><span>STOP</span><em>Jangan pindah wang</em></div>
+          <div class="sg-step sg-step-2"><b>02</b><span>VERIFY</span><em>Hubungi saluran rasmi</em></div>
+          <div class="sg-step sg-step-3"><b>03</b><span>REPORT</span><em>Laporkan segera</em></div>
           <span class="sg-chip sg-chip-1">STOP</span>
           <span class="sg-chip sg-chip-2">VERIFY</span>
           <span class="sg-chip sg-chip-3">REPORT</span>
           <span class="sg-chip sg-chip-4">96110</span>
           <span class="sg-chip sg-chip-5">1799</span>
+          <span class="sg-chip sg-chip-6">OTP?</span>
+          <span class="sg-chip sg-chip-7">FAKE BANK</span>
+          <span class="sg-chip sg-chip-8">PHISHING</span>
+          <span class="sg-chip sg-chip-9">IC3</span>
+          <span class="sg-chip sg-chip-10">FTC</span>
+          <span class="sg-chip sg-chip-11">NO LINK</span>
+          <span class="sg-chip sg-chip-12">18222</span>
           <span class="sg-icon sg-icon-1">🛡</span>
           <span class="sg-icon sg-icon-2">🔒</span>
           <span class="sg-icon sg-icon-3">📵</span>
           <span class="sg-icon sg-icon-4">⚠</span>
           <span class="sg-icon sg-icon-5">📱</span>
+          <span class="sg-icon sg-icon-6">👁</span>
+          <span class="sg-icon sg-icon-7">☎</span>
+          <span class="sg-icon sg-icon-8">🔐</span>
           <span class="sg-word sg-word-1">NO TRANSFER</span>
           <span class="sg-word sg-word-2">CHECK FIRST</span>
           <span class="sg-word sg-word-3">ANTI SCAM</span>
+          <span class="sg-word sg-word-4">STAY ALERT</span>
+          <span class="sg-word sg-word-5">DON'T SHARE OTP</span>
+          <div class="sg-banner">STOP · VERIFY · REPORT · 反诈骗</div>
+          <div class="sg-radar"></div>
         </div>
       </div>
       <div class="safari-gate-panel">
