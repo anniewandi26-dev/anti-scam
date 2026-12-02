@@ -1384,7 +1384,7 @@ body.side-open {
 
 .figure-card {
   display: grid;
-  grid-template-columns: 7.5rem 1fr;
+  grid-template-columns: 9.5rem 1fr;
   gap: 0;
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -1406,8 +1406,12 @@ body.side-open {
 
 .figure-media {
   position: relative;
-  min-height: 100%;
+  min-height: 9.5rem;
+  min-width: 9.5rem;
+  width: 100%;
   background: #f5fffd center/cover no-repeat;
+  background-size: cover;
+  background-position: center top;
 }
 
 .figure-media::after {
@@ -1416,12 +1420,13 @@ body.side-open {
 
 .figure-mono {
   position: absolute;
-  left: 50%;
-  top: 50%;
+  left: 0.55rem;
+  bottom: 0.55rem;
+  top: auto;
   z-index: 1;
-  transform: translate(-50%, -50%);
-  width: 3.4rem;
-  height: 3.4rem;
+  transform: none;
+  width: 2.35rem;
+  height: 2.35rem;
   border-radius: 999px;
   display: grid;
   place-items: center;
@@ -1544,7 +1549,7 @@ body.side-open {
     grid-template-columns: 1fr;
   }
   .figure-card {
-    grid-template-columns: 5.6rem 1fr;
+    grid-template-columns: minmax(9.5rem, 42%) 1fr;
   }
   .figure-detail-stats {
     grid-template-columns: 1fr;
@@ -4030,7 +4035,7 @@ body.side-open {
 
 .figure-card {
   display: grid;
-  grid-template-columns: 7.5rem 1fr;
+  grid-template-columns: 9.5rem 1fr;
   gap: 0;
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -4052,8 +4057,12 @@ body.side-open {
 
 .figure-media {
   position: relative;
-  min-height: 100%;
+  min-height: 9.5rem;
+  min-width: 9.5rem;
+  width: 100%;
   background: #f5fffd center/cover no-repeat;
+  background-size: cover;
+  background-position: center top;
 }
 
 .figure-media::after {
@@ -4062,12 +4071,13 @@ body.side-open {
 
 .figure-mono {
   position: absolute;
-  left: 50%;
-  top: 50%;
+  left: 0.55rem;
+  bottom: 0.55rem;
+  top: auto;
   z-index: 1;
-  transform: translate(-50%, -50%);
-  width: 3.4rem;
-  height: 3.4rem;
+  transform: none;
+  width: 2.35rem;
+  height: 2.35rem;
   border-radius: 999px;
   display: grid;
   place-items: center;
@@ -4190,7 +4200,7 @@ body.side-open {
     grid-template-columns: 1fr;
   }
   .figure-card {
-    grid-template-columns: 5.6rem 1fr;
+    grid-template-columns: minmax(9.5rem, 42%) 1fr;
   }
   .figure-detail-stats {
     grid-template-columns: 1fr;
@@ -5426,6 +5436,31 @@ h1 { font-size: clamp(1.5rem, 7vw, 1.95rem) !important; line-height: 1.2 !import
         border: 1.5px solid rgba(247, 255, 253, 0.8) !important;
       }
     </style>
+    <style id="figure-photo-fix">
+  .figure-card {
+    grid-template-columns: minmax(9.5rem, 42%) 1fr !important;
+  }
+  .figure-media {
+    min-width: 9.5rem !important;
+    min-height: 10.5rem !important;
+    background-size: cover !important;
+    background-position: center top !important;
+  }
+  .figure-mono {
+    left: 0.55rem !important;
+    bottom: 0.55rem !important;
+    top: auto !important;
+    transform: none !important;
+    width: 2.35rem !important;
+    height: 2.35rem !important;
+    font-size: 0.72rem !important;
+  }
+  @media (min-width: 761px) {
+    .figure-card {
+      grid-template-columns: 10rem 1fr !important;
+    }
+  }
+</style>
     <style id="safari-gate-theme">
       .safari-gate {
         display: grid !important;
