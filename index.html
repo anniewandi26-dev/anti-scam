@@ -2021,9 +2021,11 @@ body.safari-gate-lock {
   position: absolute;
   inset: 0;
   pointer-events: none;
+  overflow: hidden;
   background:
-    radial-gradient(ellipse 90% 70% at 50% 0%, rgba(12, 60, 64, 0.18), transparent 58%),
-    linear-gradient(180deg, #eef3f2 0%, #e4eeec 100%);
+    radial-gradient(ellipse 80% 55% at 18% 12%, rgba(13, 148, 136, 0.28), transparent 58%),
+    radial-gradient(ellipse 70% 50% at 88% 86%, rgba(12, 60, 64, 0.22), transparent 55%),
+    linear-gradient(165deg, #d9f3ee 0%, #eef3f2 42%, #cfe8e3 100%);
 }
 
 .safari-gate-panel {
@@ -2032,11 +2034,13 @@ body.safari-gate-lock {
   width: min(400px, 100%);
   padding: 1.7rem 1.4rem 1.45rem;
   border-radius: 24px;
-  border: 1px solid rgba(247, 255, 253, 0.18);
-  background: #0c3c40;
+  border: 1px solid rgba(247, 255, 253, 0.42);
+  background: rgba(12, 60, 64, 0.42);
   color: #f7fffd;
   text-align: center;
-  box-shadow: 0 18px 42px rgba(16, 34, 38, 0.28);
+  box-shadow: 0 18px 42px rgba(16, 34, 38, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(22px) saturate(1.25);
+  -webkit-backdrop-filter: blur(22px) saturate(1.25);
 }
 
 .safari-gate-mark {
@@ -2621,8 +2625,7 @@ h1 { font-size: clamp(1.5rem, 7vw, 1.95rem) !important; line-height: 1.2 !import
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  opacity: 0.28;
+  object-fit: cover; opacity: 0.28;
   filter: saturate(0.85) contrast(1.05);
   pointer-events: none;
   z-index: 0;
@@ -4664,9 +4667,11 @@ body.safari-gate-lock {
   position: absolute;
   inset: 0;
   pointer-events: none;
+  overflow: hidden;
   background:
-    radial-gradient(ellipse 90% 70% at 50% 0%, rgba(12, 60, 64, 0.18), transparent 58%),
-    linear-gradient(180deg, #eef3f2 0%, #e4eeec 100%);
+    radial-gradient(ellipse 80% 55% at 18% 12%, rgba(13, 148, 136, 0.28), transparent 58%),
+    radial-gradient(ellipse 70% 50% at 88% 86%, rgba(12, 60, 64, 0.22), transparent 55%),
+    linear-gradient(165deg, #d9f3ee 0%, #eef3f2 42%, #cfe8e3 100%);
 }
 
 .safari-gate-panel {
@@ -4675,11 +4680,13 @@ body.safari-gate-lock {
   width: min(400px, 100%);
   padding: 1.7rem 1.4rem 1.45rem;
   border-radius: 24px;
-  border: 1px solid rgba(247, 255, 253, 0.18);
-  background: #0c3c40;
+  border: 1px solid rgba(247, 255, 253, 0.42);
+  background: rgba(12, 60, 64, 0.42);
   color: #f7fffd;
   text-align: center;
-  box-shadow: 0 18px 42px rgba(16, 34, 38, 0.28);
+  box-shadow: 0 18px 42px rgba(16, 34, 38, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(22px) saturate(1.25);
+  -webkit-backdrop-filter: blur(22px) saturate(1.25);
 }
 
 .safari-gate-mark {
@@ -5264,8 +5271,7 @@ h1 { font-size: clamp(1.5rem, 7vw, 1.95rem) !important; line-height: 1.2 !import
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  opacity: 0.28;
+  object-fit: cover; opacity: 0.28;
   filter: saturate(0.85) contrast(1.05);
   pointer-events: none;
   z-index: 0;
@@ -5429,18 +5435,100 @@ h1 { font-size: clamp(1.5rem, 7vw, 1.95rem) !important; line-height: 1.2 !import
         z-index: 100000 !important;
       }
       body.safari-gate-lock { overflow: hidden !important; }
+      .safari-gate-scrim {
+        background:
+          radial-gradient(ellipse 80% 55% at 18% 12%, rgba(13, 148, 136, 0.28), transparent 58%),
+          radial-gradient(ellipse 70% 50% at 88% 86%, rgba(12, 60, 64, 0.22), transparent 55%),
+          linear-gradient(165deg, #d9f3ee 0%, #eef3f2 42%, #cfe8e3 100%) !important;
+      }
+      .sg-bg {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+      }
+      .sg-orb {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(2px);
+        opacity: 0.55;
+      }
+      .sg-orb-a {
+        width: 180px; height: 180px; top: -40px; left: -30px;
+        background: radial-gradient(circle, rgba(45, 212, 191, 0.55), transparent 70%);
+      }
+      .sg-orb-b {
+        width: 220px; height: 220px; right: -60px; bottom: 8%;
+        background: radial-gradient(circle, rgba(12, 60, 64, 0.35), transparent 70%);
+      }
+      .sg-orb-c {
+        width: 140px; height: 140px; left: 35%; top: 42%;
+        background: radial-gradient(circle, rgba(13, 148, 136, 0.28), transparent 70%);
+      }
+      .sg-ring {
+        position: absolute;
+        border-radius: 50%;
+        border: 2px solid rgba(12, 60, 64, 0.12);
+      }
+      .sg-ring-1 { width: 260px; height: 260px; top: 8%; right: -70px; }
+      .sg-ring-2 { width: 180px; height: 180px; bottom: 12%; left: -40px; border-color: rgba(13, 148, 136, 0.18); }
+      .sg-chip,
+      .sg-word {
+        position: absolute;
+        font-family: var(--font-display), Syne, sans-serif;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        color: rgba(12, 60, 64, 0.42);
+        white-space: nowrap;
+        user-select: none;
+      }
+      .sg-chip {
+        font-size: 0.72rem;
+        padding: 0.35rem 0.7rem;
+        border-radius: 999px;
+        border: 1.5px solid rgba(12, 60, 64, 0.16);
+        background: rgba(255, 255, 255, 0.45);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+      }
+      .sg-chip-1 { top: 11%; left: 8%; transform: rotate(-8deg); }
+      .sg-chip-2 { top: 18%; right: 7%; transform: rotate(7deg); }
+      .sg-chip-3 { bottom: 22%; left: 10%; transform: rotate(5deg); }
+      .sg-chip-4 { top: 46%; left: 5%; transform: rotate(-4deg); }
+      .sg-chip-5 { bottom: 14%; right: 8%; transform: rotate(-6deg); }
+      .sg-icon {
+        position: absolute;
+        font-size: 1.55rem;
+        opacity: 0.38;
+        filter: grayscale(0.15);
+      }
+      .sg-icon-1 { top: 28%; left: 12%; font-size: 2rem; }
+      .sg-icon-2 { top: 34%; right: 12%; }
+      .sg-icon-3 { bottom: 30%; right: 16%; }
+      .sg-icon-4 { bottom: 36%; left: 18%; }
+      .sg-icon-5 { top: 58%; right: 28%; opacity: 0.22; }
+      .sg-word { font-size: 0.78rem; opacity: 0.55; }
+      .sg-word-1 { top: 72%; left: 14%; transform: rotate(-6deg); }
+      .sg-word-2 { top: 8%; left: 34%; transform: rotate(4deg); }
+      .sg-word-3 { bottom: 8%; left: 28%; letter-spacing: 0.18em; }
+      .safari-gate-panel {
+        background: rgba(12, 60, 64, 0.40) !important;
+        border: 1px solid rgba(247, 255, 253, 0.42) !important;
+        box-shadow: 0 18px 42px rgba(16, 34, 38, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+        backdrop-filter: blur(22px) saturate(1.25) !important;
+        -webkit-backdrop-filter: blur(22px) saturate(1.25) !important;
+      }
       .safari-gate-btn {
         color: #0c3c40 !important;
         -webkit-text-fill-color: #0c3c40 !important;
-        background: #ffffff !important;
+        background: rgba(255, 255, 255, 0.92) !important;
       }
       .safari-gate-hero,
       .safari-gate-panel h2.safari-gate-hero {
         color: #f7fffd !important;
         -webkit-text-fill-color: #f7fffd !important;
       }
-      .safari-gate-kicker { color: #9ad9cf !important; -webkit-text-fill-color: #9ad9cf !important; }
-      .safari-gate-sub { color: #d5f3ec !important; -webkit-text-fill-color: #d5f3ec !important; }
+      .safari-gate-kicker { color: #b7ebe2 !important; -webkit-text-fill-color: #b7ebe2 !important; }
+      .safari-gate-sub { color: #e4f7f2 !important; -webkit-text-fill-color: #e4f7f2 !important; }
     </style>
 
   
@@ -13003,7 +13091,28 @@ window.FANZHA_PUT_PRACTICE("km", "ខ្សែផ្លូវការប្រ�
     gate.setAttribute("aria-modal", "true");
     gate.setAttribute("aria-labelledby", "safari-gate-title");
     gate.innerHTML = `
-      <div class="safari-gate-scrim" aria-hidden="true"></div>
+      <div class="safari-gate-scrim" aria-hidden="true">
+        <div class="sg-bg">
+          <span class="sg-orb sg-orb-a"></span>
+          <span class="sg-orb sg-orb-b"></span>
+          <span class="sg-orb sg-orb-c"></span>
+          <span class="sg-ring sg-ring-1"></span>
+          <span class="sg-ring sg-ring-2"></span>
+          <span class="sg-chip sg-chip-1">STOP</span>
+          <span class="sg-chip sg-chip-2">VERIFY</span>
+          <span class="sg-chip sg-chip-3">REPORT</span>
+          <span class="sg-chip sg-chip-4">96110</span>
+          <span class="sg-chip sg-chip-5">1799</span>
+          <span class="sg-icon sg-icon-1">🛡</span>
+          <span class="sg-icon sg-icon-2">🔒</span>
+          <span class="sg-icon sg-icon-3">📵</span>
+          <span class="sg-icon sg-icon-4">⚠</span>
+          <span class="sg-icon sg-icon-5">📱</span>
+          <span class="sg-word sg-word-1">NO TRANSFER</span>
+          <span class="sg-word sg-word-2">CHECK FIRST</span>
+          <span class="sg-word sg-word-3">ANTI SCAM</span>
+        </div>
+      </div>
       <div class="safari-gate-panel">
         <div class="safari-gate-mark" aria-hidden="true">
           <svg viewBox="0 0 72 72" fill="none">
