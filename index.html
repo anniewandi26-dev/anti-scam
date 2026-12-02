@@ -7481,7 +7481,7 @@ window.FANZHA_STATS = {
       "flag": "",
       "cases": "1,008,597",
       "casesLabel": "IC3 投诉",
-      "loss": "$20.877B",
+      "loss": "$20.88B",
       "lossUsd": 20877000000,
       "change": "+26% 损失同比",
       "source": "FBI IC3 2025",
@@ -7496,7 +7496,7 @@ window.FANZHA_STATS = {
       "flag": "",
       "cases": "约 2,402,579",
       "casesLabel": "金融诈骗投诉",
-      "loss": "₹22,495 亿",
+      "loss": "$2.7B",
       "lossUsd": 2700000000,
       "change": "1930 可快速冻结",
       "source": "内政部 / NCRP 2025",
@@ -7511,7 +7511,7 @@ window.FANZHA_STATS = {
       "flag": "",
       "cases": "43,000",
       "casesLabel": "特殊詐欺认知",
-      "loss": "约 ¥3,257 亿",
+      "loss": "$2.15B",
       "lossUsd": 2150000000,
       "change": "含 SNS 投资/恋爱诈",
       "source": "警察厅 2025 全年",
@@ -7526,7 +7526,7 @@ window.FANZHA_STATS = {
       "flag": "",
       "cases": "约 381 万（未授权）+ APP 24.8 万",
       "casesLabel": "银行渠道案件",
-      "loss": "约 £12.8 亿",
+      "loss": "$1.62B",
       "lossUsd": 1620000000,
       "change": "UK Finance 2025",
       "source": "UK Finance",
@@ -7541,7 +7541,7 @@ window.FANZHA_STATS = {
       "flag": "",
       "cases": "481,523",
       "casesLabel": "合并举报",
-      "loss": "$2.18B",
+      "loss": "$1.45B",
       "lossUsd": 1450000000,
       "change": "+7.8% 损失",
       "source": "NASC / Scamwatch 等 2025",
@@ -7556,7 +7556,7 @@ window.FANZHA_STATS = {
       "flag": "",
       "cases": "语音钓鱼为重点",
       "casesLabel": "보이스피싱 等",
-      "loss": "约 ₩1.26 兆（公开报道量级）",
+      "loss": "$900M",
       "lossUsd": 900000000,
       "change": "假冒检警转账高发",
       "source": "韩媒/警方相关通报整理",
@@ -7571,7 +7571,7 @@ window.FANZHA_STATS = {
       "flag": "",
       "cases": "37,308",
       "casesLabel": "诈骗立案",
-      "loss": "$0.913B",
+      "loss": "$680M",
       "lossUsd": 680000000,
       "change": "案件 -27.6%",
       "source": "新加坡警察部队 2025",
@@ -7586,7 +7586,7 @@ window.FANZHA_STATS = {
       "flag": "",
       "cases": "112,000+",
       "casesLabel": "欺诈报告",
-      "loss": "$704M+",
+      "loss": "$510M",
       "lossUsd": 510000000,
       "change": "投资诈占约一半损失",
       "source": "CAFC 2025",
@@ -7616,7 +7616,7 @@ window.FANZHA_STATS = {
       "flag": "",
       "cases": "10,784",
       "casesLabel": "浪漫诈骗报告",
-      "loss": "£102M",
+      "loss": "$129M",
       "lossUsd": 129000000,
       "change": "报告 +29%",
       "source": "Report Fraud / 伦敦金融城警方",
@@ -20638,9 +20638,10 @@ window.__remapStandaloneAssets();
   const header = $(".site-header");
 
   function moneyShort(n) {
-    if (n >= 1e9) return `\u2248${(n / 1e9).toFixed(2)}B`;
-    if (n >= 1e6) return `\u2248${(n / 1e6).toFixed(0)}M`;
-    return `\u2248${n}`;
+    if (n == null || isNaN(n)) return "$-";
+    if (n >= 1e9) return "$" + (n / 1e9).toFixed(2) + "B";
+    if (n >= 1e6) return "$" + (n / 1e6).toFixed(0) + "M";
+    return "$" + Number(n).toLocaleString("en-US");
   }
 
   function openModal(html) {
@@ -21020,7 +21021,7 @@ window.__remapStandaloneAssets();
           </div>
           <div class="rank-metrics">
             <div><span>${tt("rank.cases")}</span><strong>${cases}</strong><em>${zh ? r.casesLabel : ""}</em></div>
-            <div><span>${tt("rank.loss")}</span><strong>${loss}</strong><em>${moneyShort(r.lossUsd)}</em></div>
+            <div><span>${tt("rank.loss")}</span><strong>${moneyShort(r.lossUsd)}</strong><em></em></div>
             <div><span>${tt("rank.trend")}</span><strong>${zh ? r.change : "—"}</strong><em>${source}</em></div>
           </div>
           <div class="rank-bar"><i style="width:${pct}%"></i></div>
