@@ -2593,6 +2593,42 @@ h1 { font-size: clamp(1.5rem, 7vw, 1.95rem) !important; line-height: 1.2 !import
   }
   .side-panel { right: 0 !important; }
 }
+
+/* —— Photo slots: portal covers + hero —— */
+.portal-card {
+  overflow: hidden;
+  padding-top: 0 !important;
+}
+.portal-cover {
+  width: calc(100% + 2.7rem);
+  margin: 0 -1.35rem 0.85rem;
+  height: 132px;
+  border-radius: 16px 16px 0 0;
+  overflow: hidden;
+  background: #e8faf7;
+}
+.portal-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.portal-card .eyebrow { margin-top: 0.15rem; }
+.hero-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.28;
+  filter: saturate(0.85) contrast(1.05);
+  pointer-events: none;
+  z-index: 0;
+}
+.hero-content { position: relative; z-index: 1; }
+.hero-visual {
+  background: linear-gradient(180deg, #e6faf6 0%, #f5fffd 70%) !important;
+}
 </style>
     <style>root {
   --ink: #0b2a2e;
@@ -5138,6 +5174,42 @@ h1 { font-size: clamp(1.5rem, 7vw, 1.95rem) !important; line-height: 1.2 !import
   }
   .side-panel { right: 0 !important; }
 }
+
+/* —— Photo slots: portal covers + hero —— */
+.portal-card {
+  overflow: hidden;
+  padding-top: 0 !important;
+}
+.portal-cover {
+  width: calc(100% + 2.7rem);
+  margin: 0 -1.35rem 0.85rem;
+  height: 132px;
+  border-radius: 16px 16px 0 0;
+  overflow: hidden;
+  background: #e8faf7;
+}
+.portal-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.portal-card .eyebrow { margin-top: 0.15rem; }
+.hero-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.28;
+  filter: saturate(0.85) contrast(1.05);
+  pointer-events: none;
+  z-index: 0;
+}
+.hero-content { position: relative; z-index: 1; }
+.hero-visual {
+  background: linear-gradient(180deg, #e6faf6 0%, #f5fffd 70%) !important;
+}
 </style>
   
   <script>
@@ -5226,6 +5298,25 @@ document.addEventListener("DOMContentLoaded", function () {
   setTimeout(closeSide, 0);
   setTimeout(closeSide, 300);
   setTimeout(closeSide, 1200);
+})();
+</script>
+  <script>
+(function(){
+  function mapAssets(){
+    try{
+      if(!window.__asset) return;
+      document.querySelectorAll("img[data-asset]").forEach(function(img){
+        var k=img.getAttribute("data-asset");
+        if(!k) return;
+        img.src=window.__asset(k);
+      });
+    }catch(e){}
+  }
+  mapAssets();
+  document.addEventListener("DOMContentLoaded", mapAssets);
+  window.addEventListener("load", mapAssets);
+  setTimeout(mapAssets, 50);
+  setTimeout(mapAssets, 500);
 })();
 </script>
   </head>
@@ -5349,6 +5440,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         <section class="hero">
           <div class="hero-visual" aria-hidden="true">
+            <img class="hero-photo" data-asset="assets/splash-btc-bg.jpg" alt="" />
             <div class="hero-radar"><div class="hero-radar-beam"></div></div>
           </div>
           <div class="container hero-content">
@@ -5367,24 +5459,28 @@ document.addEventListener("DOMContentLoaded", function () {
           <div class="container">
             <div class="portal-grid portal-grid-4">
               <button class="portal-card" type="button" data-view="news">
+                <div class="portal-cover" aria-hidden="true"><img data-asset="assets/news/n01.jpg" alt="" loading="lazy" /></div>
                 <span class="eyebrow" data-i18n="nav.news">News</span>
                 <h2 data-i18n="portal.news.t">International News</h2>
                 <p data-i18n="portal.news.d">Crackdowns, romance scams, official data and alerts.</p>
                 <span class="read-more" data-i18n="portal.news.a">Open news →</span>
               </button>
               <button class="portal-card" type="button" data-view="figures">
+                <div class="portal-cover" aria-hidden="true"><img data-asset="assets/news/n05.jpg" alt="" loading="lazy" /></div>
                 <span class="eyebrow" data-i18n="nav.figures">Figures</span>
                 <h2 data-i18n="portal.figures.t">Case figures</h2>
                 <p data-i18n="portal.figures.d">Chen Zhi and similar public case profiles.</p>
                 <span class="read-more" data-i18n="portal.figures.a">Open figures →</span>
               </button>
               <button class="portal-card" type="button" data-view="prevent">
+                <div class="portal-cover" aria-hidden="true"><img data-asset="assets/news/scam-police.jpg" alt="" loading="lazy" /></div>
                 <span class="eyebrow" data-i18n="nav.prevent">Prevention</span>
                 <h2 data-i18n="portal.prevent.t">Prevention Guide</h2>
                 <p data-i18n="portal.prevent.d">Rules, scam playbooks, recovery steps.</p>
                 <span class="read-more" data-i18n="portal.prevent.a">Open guide →</span>
               </button>
               <button class="portal-card" type="button" data-view="countries">
+                <div class="portal-cover" aria-hidden="true"><img data-asset="assets/news/scam-phish.jpg" alt="" loading="lazy" /></div>
                 <span class="eyebrow" data-i18n="nav.countries">Contacts</span>
                 <h2 data-i18n="portal.countries.t">Country Contacts</h2>
                 <p data-i18n="portal.countries.d">Official hotlines, apps and reporting channels.</p>
